@@ -70,6 +70,11 @@ describe('eventRange / normalize', () => {
 		expect(normalize(e, room)).toBeNull();
 		expect(normalize(e, 'cal@group.calendar.google.com')?.declinedRooms).toEqual([room]);
 	});
+	it('flags bookings that have people, not just rooms', () => {
+		const cal = 'cal@group.calendar.google.com';
+		expect(normalize({ ...base, attendees: [{ email: 'room@resource.calendar.google.com', resource: true }] }, cal)?.hasPeople).toBeUndefined();
+		expect(normalize({ ...base, attendees: [{ email: 'a@b.de', displayName: 'Anna' }] }, cal)?.hasPeople).toBe(true);
+	});
 	it('links resource copies through iCalUID', () => {
 		expect(normalize({ ...base, iCalUID: 'uid-1' }, 'cal@group.calendar.google.com')?.linkId).toBe('uid-1');
 	});
