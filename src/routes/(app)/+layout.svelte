@@ -509,7 +509,7 @@
 											{#if it.e - it.s <= 1}
 												<span class="short-title">{#if peopleLinks.has(it.ev.linkId)}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
 											{:else}
-												<span class="sticky min-w-0 truncate px-2" style="left:{LABW + 4}px">{#if peopleLinks.has(it.ev.linkId)}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
+												<span class="sticky min-w-0 truncate px-2" style="left:{LABW}px">{#if peopleLinks.has(it.ev.linkId)}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
 											{/if}
 										</button>
 									{/each}
