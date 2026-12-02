@@ -94,6 +94,12 @@
 		}
 		return m;
 	});
+	/** bookings with people, by linkId: the room copies of a booking carry no guests, only the organizer's event does */
+	const peopleLinks = $derived.by(() => {
+		const set = new Set<string>();
+		for (const g of groups) for (const r of g.rows) for (const e of timeline.eventsOf(r.id)) if (e.hasPeople) set.add(e.linkId);
+		return set;
+	});
 	const packed = $derived(new Map(groups.flatMap((g) => (g.open ? g.rows : [])).map((r) => [r.id, pack(r)])));
 
 	// ----- month header -----
@@ -501,9 +507,9 @@
 												</span>
 											{/if}
 											{#if it.e - it.s <= 1}
-												<span class="short-title">{#if it.ev.hasPeople}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
+												<span class="short-title">{#if peopleLinks.has(it.ev.linkId)}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
 											{:else}
-												<span class="sticky min-w-0 truncate px-2" style="left:{LABW + 4}px">{#if it.ev.hasPeople}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
+												<span class="sticky min-w-0 truncate px-2" style="left:{LABW + 4}px">{#if peopleLinks.has(it.ev.linkId)}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
 											{/if}
 										</button>
 									{/each}
