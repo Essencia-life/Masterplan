@@ -5,7 +5,7 @@
 	import { fly, slide } from 'svelte/transition';
 	import { Button, Dropdown, DropdownItem, Spinner } from 'flowbite-svelte';
 	import type { LayoutProps } from './$types';
-	import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, EyeOff, StickyNote, TriangleAlert } from '@lucide/svelte';
+	import { ChevronDown, ChevronLeft, ChevronRight, Ellipsis, EyeOff, StickyNote, TriangleAlert, User } from '@lucide/svelte';
 	import { calendarIdFromSlug, calendarSlug, isResourceId } from '#lib/calendar-id';
 	import logo from '#lib/assets/logo_tree.png';
 	import { Timeline, setTimeline } from '#lib/timeline.svelte';
@@ -501,9 +501,9 @@
 												</span>
 											{/if}
 											{#if it.e - it.s <= 1}
-												<span class="short-title">{it.ev.title}</span>
+												<span class="short-title">{#if it.ev.participants?.length}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
 											{:else}
-												<span class="sticky min-w-0 truncate px-2" style="left:{LABW + 4}px">{it.ev.title}</span>
+												<span class="sticky min-w-0 truncate px-2" style="left:{LABW + 4}px">{#if it.ev.participants?.length}<User size={11} strokeWidth={2.5} class="mr-0.5 -mt-0.5 inline" aria-label="Has people" />{/if}{it.ev.title}</span>
 											{/if}
 										</button>
 									{/each}
