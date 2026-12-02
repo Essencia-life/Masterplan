@@ -36,6 +36,8 @@ export type CalEvent = {
 	originRow?: string;
 	/** resource calendar ids that declined this booking (only known on the organizer's calendar) */
 	declinedRooms?: string[];
+	/** guests or volunteers are entered on the booking */
+	hasPeople?: true;
 };
 
 /** Result of a mutation: the fresh state of every row it touched (single-flight, no refetch round trip). */

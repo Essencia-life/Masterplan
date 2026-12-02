@@ -1,3 +1,4 @@
+import { fromAttendees } from '#lib/participants';
 import type { calendar_v3 } from 'googleapis';
 import { isResourceId } from '#lib/calendar-id';
 import { addDaysIso, exclusiveEndIso, TIME_ZONE } from '#lib/time';
@@ -57,6 +58,7 @@ export function normalize(e: calendar_v3.Schema$Event, rowId: string): CalEvent 
 		fromLocal: e.start?.dateTime ? `${localDay(e.start.dateTime)}T${localTime(e.start.dateTime)}` : undefined,
 		toLocal: e.end?.dateTime ? `${localDay(e.end.dateTime)}T${localTime(e.end.dateTime)}` : undefined,
 		originRow: isResourceId(rowId) ? e.organizer?.email ?? undefined : undefined,
+		hasPeople: fromAttendees(e.attendees).length > 0 || undefined,
 		declinedRooms: isResourceId(rowId)
 			? undefined
 			: (e.attendees ?? []).filter((a) => a.resource && a.responseStatus === 'declined').map((a) => a.email!)
